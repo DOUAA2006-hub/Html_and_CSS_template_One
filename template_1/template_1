@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html>
+	<head>
+	  <meta charset="utf-8">
+	  <title>template one </title>
+	 <link rel="stylesheet" href="css/leon.css"/>
+	 <link rel="stylesheet" href="css/normalize.css"/>
+	 <link rel="preconnect" href="http://fonts.gstatic.com"./>
+     <link href="http://fonts.googleapis.com/css2?family=Work+Sans:wght@200;300;400;500;600;700;800&diplay=swap" 
+	 rel="stylesheet"/>
+	 <style>
+		:root{
+			--main-color:#10cab7;
+			--section-padding:60px;
+			--section-background:#f6f6f6;
+
+		}
+		/*start global rules*/
+		*{
+			-webkit-box-sizing: border-box;
+			-moz-box-sizing: border-box;
+			box-sizing: border-box;
+
+		}
+		body{
+			font-family: ."Work.Sans",sans-serif;
+		}
+		
+		.container{
+			padding-left: 15px;
+			padding-right: 15px;
+			margin-left: auto;
+			margin-right: auto;
+			background-color: #aaa;
+			text-transform: uppercase;
+		}
+		/*small*/
+		@media(min-width:768px){
+			.container{
+				width: 750px;
+			}
+
+		}
+		/*medium*/
+		@media(min-width:992px){
+			.container{
+				width: 970px;
+			}
+
+		}
+		/*large*/
+		@media(min-width:1200px){
+			.container{
+				width: 1170px;
+			}
+
+		}
+		/*end global rules*/
+		/*start header*/
+		.header{
+			padding: 20px;
+
+		}
+		.header .container {
+			 display: flex;
+			 justify-content: space-between;
+			 align-items: center;
+		}
+		.header.logo{
+			width: 60px;
+		}
+		.header .links{
+			position: relative;
+		}
+		.header .links:hover .icon span:nth-child(2){
+			width:100%;
+		}
+		.header .links .icon{
+			 
+		}
+		.header.links.icon{
+			width: 30px;
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: flex-end;
+		}
+		.header .links .icon span {
+			background-color: #333;
+			margin-bottom: 5px;
+		}
+		.header .links .icon span:first-child{
+			height: 3px;
+			width:100%;
+
+		}
+		.header .links .icon span:nth-child(2){
+			height: 3px;
+			width: 60%;
+			transition: 0.3s; 
+		} 
+		.header.links .icon span:last-child(2){
+			height: 3px;
+			width: 100%;
+		}
+		.header .links ul{
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			background-color: #f6f6f6;
+			position: absolute;
+			right: 0;
+			min-width: 200px;
+			top: calc(100%+15px);
+			display:block ;
+			 
+		}
+		.header .links ul {
+			content: "";
+			border-width: 10px;
+			border-style: solid;
+			border-color: transparent transparent #f6f6f6 transparent;
+			position: absolute;
+			right: 5px;
+			top: -20px;
+		}
+		.header .links ul li a {
+			display:block;
+			padding:15px;
+			text-decoration: none;
+			color: #333;
+			transition: 0.3s;
+
+		}
+		.header .links:hover ul{
+			display: block;
+		}
+		.header .links ul li a :hover{
+			padding-left: 25px;
+		}
+		.header .links ul li:not(:last-child) a {
+			border-bottom: 1px solid #DDD;
+		}
+		/* end header*/
+		.handing{
+			background-image: url("https://www.bing.com/th/id/OIP.Il6au6evLxo-a-CPxTRh7gHaEK?w=193&h=135&c=8&rs=1&qlt=90&o=6&dpr=1.5&pid=ImgAns&rm=2");
+			background-size: cover;
+			background-position: center;
+			height: calc(100vh - 64px);
+			position: relative;
+		}
+		.handing .intro-text{
+			position: absolute;
+			left: 50%;
+			top:50%;
+			text-align: center;
+			transform: translate(-50px,-50px);
+			width: 320px;
+			max-width: 100%;
+		}
+		.landing .intro-text h1 {
+			margin: 0;
+			font-weight: bold;
+			font-size: 45px;
+			color:var(--main-color);
+			text-align: center;
+		}
+		.landing .intro-text p {
+			font-size: 19px;
+			list-style: none;
+			line-height: 1.8;
+			text-align: center;
+
+		}
+		.features{
+			padding-top: 60px;
+			padding-bottom: 60px;
+			background-color: #f6f6f6;
+
+		}
+		.features .container{
+			display: grid;
+			grid-template-columns: repeat(auto-fill,minmax(300px,1fr));
+			gap:20px;
+
+		}
+		.features.feat{
+			padding: 20px;
+			text-align: center;
+		}
+		.features.feat i {
+			color:var(--main-color);
+
+		}
+		.features.feat h3{
+			font-weight: 800;
+			margin:30px 0;
+		}
+		.features.feat p{
+			line-height: 1.8;
+			color:#777;
+			font-size:170px
+		}
+
+		<!--start Components-->
+		.special-heading{
+			color: #ebeced;
+			font-size: 100px;
+			text-align: center;
+			font-weight: 800;
+			letter-spacing: -3px;
+			margin: 0;
+			background-color: #DDD;
+			  
+		}
+		.special-heading + p{
+			margin: -30px 0 0;
+			font-size: 20px;
+			text-align: center;
+			color: #797979;
+		}
+		@media (max-width:767px){
+			.special-heading{
+				font-size: 60px;
+			}
+			.special-heading + p{
+				margin: -20px;
+			}
+		}
+		.services{
+			padding-bottom: 60px;
+			padding-top: 60px;
+		}
+		.services .services-content{
+			display: grid;
+			grid-templates-coumns:repeat(auto-fill, minmax(300px, 1fr));
+			gap: 30px;
+			margin: 100px;
+		}
+		.services .services-content .srv{
+			display: flex;
+			margin-bottom: 40px;
+			color: #10cab7;
+			flex-basis: 60px ;
+		}
+		@media (max-width:767px){
+			.services .services-content .srv {
+				flex-direction: column;
+				text-align: center;
+			}
+		}
+		.services .container h2{
+			color: #aaa;
+			background-color: var(--section-background);
+			text-align: center;
+			text-transform: uppercase;
+			font-size: 100px;
+			
+		}
+		<!--end Components-->
+		.portefolio{
+			padding-top: var(--section-padding);
+			padding-bottom: 60px;
+			background-color: #f6f6f6;
+		}
+		.portefolio .portefolio-content {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+			gap: 30px;
+			margin-top: 80px;
+		}
+		.portefolio .portefolio-content .card {
+			background-color: white;
+
+		}
+
+		.portefolio .portefolio-content .card img {
+			max-width: 100%;
+
+		}
+		img {
+			align-items: center;
+		}
+		.portefolio .portefolio-content .card .info {
+			padding: 20px;
+		}
+		.portefolio .portefolio-content .card .info h3 {
+			margin: 0;
+		}
+		.portefolio .portefolio-content .card .info p {
+			color: #777;
+			line-height: 1.6;
+			margin-bottom:0 ;
+		}
+		.footer
+		{
+			background-color: hsl(180, 24%, 7%);
+			color:white ;
+			padding: 30px 10px;
+			text-align: center;
+			font-size: 10px;
+		}
+		.footer span {
+			font-weight: bold;
+			color: aqua;
+		}
+	 </style>
+
+	</head>
+	<body>
+        <!--start header-->
+		<div class="header">
+			<div class="container">
+				<img src="https://th.bing.com/th/id/OIP.H3s0T1W3KBrr_0gmpJ9_PQHaF7?w=200&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="ONE"/>
+				<div class="links">
+					<span class="icon">
+						<ul>
+							
+						<span></span>
+						<span></span>
+						<span></span>
+					</span>
+					
+						
+						<li>
+							<a href="#services">Services</a>
+						
+						<li><a href="#portfolio">Portefolio</a></li>
+						<li><a href="#aAbout">About</a></li>
+						<li><a href="#contact">Contact</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<!--end header-->
+		<div class="landing">
+			<div class="intro-text">
+				<h1>Hello there</h1>
+				<p> we are leon- super Creative & Minimal Agency Web Template</p>
+			</div>
+		<div class="features">
+			<div class="container">
+				<div class="feat">
+					<i></i>
+					<h3>tell us your idea</h3>
+					<p>loremipsum dolor sit amet ,consectetur adicipiscing elit, sed do eiusod tempor incididunt ut lab</p>
+				</div>
+				<div class="feat">
+					<i></i>
+					<h3>we will do all the work</h3>
+					<p>loremipsum dolor sit amet ,consectetur adicipiscing elit, sed do eiusod tempor incididunt ut lab</p>
+				</div>
+				<div class="feat">
+					<i></i>
+					<h3>your product is worldwide</h3>
+					<p>loremipsum dolor sit amet ,consectetur adicipiscing elit, sed do eiusod tempor incididunt ut lab</p>
+				</div>
+			</div>
+		</div>
+		</div>
+		<!--start services-->
+		<div class="services">
+			<div class="container">
+				<h2 class="special-heading">services</h2>
+				<p>Don't be lazy ,be productive</p>
+			</div>
+		</div>
+		<!--end services-->
+		<div class="services-content">
+			<div class="col">
+				<!--Start services-->
+				<div class="srv"> 
+					<div class="text">
+						<h3>graphic design</h3>
+						<p>
+							Graphic design is the procress of visual communication and 
+							problem-solving using one typography , photography and illustration
+						</p>
+					</div>
+				</div>
+				<!--End Services-->
+				<!--Start services-->
+				<div class="col">
+
+				<div class="srv"> 
+					<div class="text">
+						<h3>Web design</h3>
+						<p>
+							Web design encompases many different skilla and disciplice in the 
+							production and maintenance of websites
+						</p>
+					</div>
+				</div>
+				</div>
+				<!--End Services-->
+				<!--Start services-->
+				<div class="col">
+				<div class="srv"> 
+					<div class="text">
+						<h3>Web Development</h3>
+						<p>
+							Web Development is a broad term for the work involved in developing a web services-contentfor the internet or an
+							intranet
+						</p>
+					</div>
+				</div>
+				</div>
+				<div class="col">
+					<div class="image" alt="">
+
+					</div>
+				</div>
+				<!--End Services-->
+			</div>
+		</div>
+		<!--start portefolio-->
+		<div class="portefolio">
+			<div class="container">
+				<h2 class="special-heading">Portefolio</h2>
+				<p> IF you do it right , it will last forever</p>
+				<div class="portefolio-content">
+					<div class="card">
+						<img src="https://th.bing.com/th/id/OIP.OLP4pXenQKyn8wtxfLDzagHaHa?w=214&h=214&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="portefolio"/>
+						<div class="info">
+							<h3>project Here</h3>
+							<p>My creative ability is very difficult to mesure because it can manifest in so many surprising and ,,,</p>
+						</div>
+					</div>
+					<div class="card">
+						<img src="https://th.bing.com/th/id/OIP.tFk0Fmp2Yb1n9Y74KskrowHaHa?w=191&h=191&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="portefolio"/>
+						<div class="info">
+							<h3>project Here</h3>
+							<p>My creative ability is very difficult to mesure because it can manifest in so many surprising and ,,,</p>
+						</div>
+					</div>
+					<div class="card">
+						<img src="https://th.bing.com/th/id/OIP._M2tn5Jt71SPbJwy9AVz6AHaGi?w=219&h=193&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="portefolio"/>
+						<div class="info">
+							<h3>project Here</h3>
+							<p>My creative ability is very difficult to mesure because it can manifest in so many surprising and ,,,</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!--end portefolio-->
+<div class="footer">
+	&copy: 2021 <span>Leon</span> All rights reserved
+</div>
+	</body>
+
+
+</html>
